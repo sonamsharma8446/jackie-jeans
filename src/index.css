@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+    background-color: #FAF8F2;
+    color: #1C1917;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #0C0A09;
+    color: #FAF8F2;
+  }
+
+  :root {
+    --color-bg: #FAF8F2;
+    --color-surface: rgba(255, 255, 255, 0.7);
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-text: #1C1917;
+    --color-text-muted: #78716C;
+    --color-accent: #3A5A8C;
+    --color-accent-light: #8FA5CC;
+    --color-blush: #D4A898;
+  }
+
+  .dark {
+    --color-bg: #0C0A09;
+    --color-surface: rgba(30, 25, 20, 0.8);
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-text: #FAF8F2;
+    --color-text-muted: #A8A29E;
+    --color-accent: #8FA5CC;
+    --color-accent-light: #5C7AB0;
+    --color-blush: #C08070;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply rounded-2xl;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-1 rounded-full overflow-hidden;
+    background: var(--color-border);
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #3A5A8C, #8FA5CC);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-medium text-base transition-all duration-200 active:scale-95 select-none;
+    background: #1C1917;
+    color: #FAF8F2;
+    min-height: 56px;
+  }
+
+  .dark .btn-primary {
+    background: #FAF8F2;
+    color: #1C1917;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-medium text-base transition-all duration-200 active:scale-95 select-none;
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text-muted);
+    min-height: 56px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn-voice {
+    @apply inline-flex items-center justify-center rounded-full transition-all duration-300 active:scale-95;
+    background: #3A5A8C;
+    color: white;
+    width: 72px;
+    height: 72px;
+  }
+
+  .btn-voice:hover {
+    background: #2B4570;
+    transform: scale(1.05);
+  }
+
+  /* Option cards */
+  .option-card {
+    @apply glass-card p-4 cursor-pointer transition-all duration-200 select-none;
+    border: 1.5px solid var(--color-border);
+  }
+
+  .option-card:hover {
+    border-color: var(--color-accent-light);
+    transform: translateY(-2px);
+  }
+
+  .option-card.selected {
+    border-color: var(--color-accent);
+    background: rgba(58, 90, 140, 0.08);
+  }
+
+  .dark .option-card.selected {
+    background: rgba(143, 165, 204, 0.15);
+  }
+
+  /* Select / input */
+  .quiz-select,
+  .quiz-input {
+    @apply w-full rounded-2xl px-4 py-4 text-base outline-none transition-all duration-200;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    color: var(--color-text);
+    min-height: 56px;
+    appearance: none;
+  }
+
+  .quiz-select:focus,
+  .quiz-input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(58, 90, 140, 0.12);
+  }
+
+  /* Voice animations */
+  @keyframes mic-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(58, 90, 140, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(58, 90, 140, 0); }
+  }
+
+  .mic-active {
+    animation: mic-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bar-wave {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+  }
+
+  .wave-bar {
+    @apply inline-block w-1 rounded-full mx-px;
+    background: var(--color-accent);
+    height: 24px;
+    animation: bar-wave 0.8s ease-in-out infinite;
+  }
+
+  /* Confetti */
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    animation: confetti-fall linear forwards;
+  }
+
+  /* Shimmer loading */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg,
+      var(--color-border) 25%,
+      rgba(255,255,255,0.4) 50%,
+      var(--color-border) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  /* Typing dots */
+  @keyframes typing-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  .typing-dot {
+    @apply inline-block w-2 h-2 rounded-full mx-0.5;
+    background: var(--color-accent);
+    animation: typing-dot 1.4s ease-in-out infinite;
+  }
+
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 2px;
+  }
+
+  /* Focus visible only for keyboard users */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
